@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <style>
+    @font-face {
+      font-family: 'DIN 1451 Lt Pro';
+      src: url('DIN1451LtPro.woff2') format('woff2'),
+           url('DIN1451LtPro.woff') format('woff'),
+           url('DIN1451LtPro.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Sora:wght@600&display=swap');
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Sora', sans-serif;
+      background: #0A0A0F;
+    }
+
+    /* Animated gradient background */
+    .bg-gradient {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 50% at 50% 120%, rgba(233, 30, 140, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 20% 80%, rgba(107, 45, 140, 0.5) 0%, transparent 45%),
+        radial-gradient(ellipse 50% 60% at 80% 70%, rgba(255, 20, 147, 0.3) 0%, transparent 50%),
+        linear-gradient(180deg, #0A0A0F 0%, #1A0A1F 30%, #0D0A12 60%, #0A0A0F 100%);
+      animation: bgPulse 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgPulse {
+      0% { opacity: 0.9; filter: hue-rotate(0deg); }
+      100% { opacity: 1; filter: hue-rotate(5deg); }
+    }
+
+    /* Anime.js controlled orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.6;
+    }
+    .orb-1 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(233, 30, 140, 0.8) 0%, transparent 70%);
+      top: 60%; left: 10%;
+      animation-delay: 0s;
+    }
+    .orb-2 {
+      width: 350px; height: 350px;
+      background: radial-gradient(circle, rgba(107, 45, 140, 0.7) 0%, transparent 70%);
+      top: 20%; right: 15%;
+      animation-delay: -4s;
+    }
+    .orb-3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255, 105, 180, 0.6) 0%, transparent 70%);
+      bottom: 10%; right: 30%;
+      animation-delay: -8s;
+    }
+
+    /* Morphing blob - Anime.js */
+    .morph-blob {
+      position: absolute;
+      bottom: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120%;
+      height: 50%;
+      opacity: 0.15;
+      z-index: 1;
+    }
+    .morph-blob path { fill: url(#blobGradient); }
+
+    /* Particle field */
+    .particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 105, 180, 0.8);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(233, 30, 140, 0.8);
+      animation: particleRise 15s linear infinite;
+    }
+    .particle:nth-child(odd) { background: rgba(233, 30, 140, 0.8); }
+    .particle:nth-child(3n) { background: rgba(107, 45, 140, 0.8); }
+
+    @keyframes particleRise {
+      0% { transform: translateY(1080px) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(-100px) scale(1); opacity: 0; }
+    }
+
+    /* Glowing border frame */
+    .frame {
+      position: absolute;
+      inset: 40px;
+      border: 2px solid transparent;
+      border-image: linear-gradient(135deg, #E91E8C, #6B2D8C, #FF1493, #E91E8C) 1;
+      box-shadow: 
+        0 0 30px rgba(233, 30, 140, 0.3),
+        inset 0 0 60px rgba(107, 45, 140, 0.1);
+      animation: frameGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes frameGlow {
+      0% { box-shadow: 0 0 30px rgba(233, 30, 140, 0.3), inset 0 0 60px rgba(107, 45, 140, 0.1); }
+      100% { box-shadow: 0 0 60px rgba(255, 20, 147, 0.5), inset 0 0 80px rgba(107, 45, 140, 0.2); }
+    }
+
+    /* Main content */
+    .content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .subtitle-wrap {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .subtitle-svg {
+      font-size: 42px;
+      letter-spacing: 12px;
+    }
+    .subtitle-svg path {
+      fill: none;
+      stroke: #E91E8C;
+      stroke-width: 1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vector-effect: non-scaling-stroke;
+    }
+    .subtitle-extra { font-family: 'Rajdhani', sans-serif; font-size: 34px; color: rgba(255,255,255,0.7); letter-spacing: 8px; margin-left: 12px; }
+
+    .main-title {
+      font-family: 'DIN 1451 Lt Pro', 'Sora', sans-serif;
+      font-size: 120px;
+      font-weight: 600;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0 4px;
+    }
+    .main-title .letter {
+      display: inline-block;
+      background: linear-gradient(90deg, #E91E8C, #FF69B4, #6B2D8C, #FF1493);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+    }
+
+    /* Loading dots */
+    .loader {
+      display: flex;
+      gap: 12px;
+      margin-top: 60px;
+    }
+    .loader-dot {
+      width: 16px;
+      height: 16px;
+      background: linear-gradient(135deg, #E91E8C, #FF69B4);
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(233, 30, 140, 0.8);
+      animation: dotPulse 1.5s ease-in-out infinite;
+    }
+    .loader-dot { opacity: 0.8; }
+
+    /* Scan line effect */
+    .scanline {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.03) 2px,
+        rgba(0, 0, 0, 0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <svg class="morph-blob" viewBox="0 0 400 200" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="blobGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#E91E8C"/>
+        <stop offset="100%" stop-color="#6B2D8C"/>
+      </linearGradient>
+    </defs>
+    <path id="blobPath" d="M0,100 Q100,50 200,100 T400,100 L400,200 L0,200 Z"/>
+  </svg>
+  <div class="orb orb-1" id="orb1"></div>
+  <div class="orb orb-2" id="orb2"></div>
+  <div class="orb orb-3" id="orb3"></div>
+  <div class="particles" id="particles"></div>
+  <div class="frame"></div>
+  <div class="content">
+    <div class="subtitle-wrap" id="subtitleWrap"></div>
+    <h1 class="main-title" id="mainTitle"></h1>
+    <div class="loader" id="loader">
+      <span class="loader-dot"></span>
+      <span class="loader-dot"></span>
+      <span class="loader-dot"></span>
+      <span class="loader-dot"></span>
+      <span class="loader-dot"></span>
+    </div>
+  </div>
+  <div class="scanline"></div>
+  <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@4/dist/bundles/anime.umd.min.js"></script>
+  <script>
+    const { animate, svg: animeSvg } = anime;
+
+    function initDrawableSubtitle(containerId, text, fontSize, letterSpacing) {
+      const wrap = document.getElementById(containerId);
+      if (!wrap) return;
+      opentype.load('https://cdn.jsdelivr.net/npm/@fontsource/rajdhani@5.0.0/files/rajdhani-latin-400-normal.woff', (err, font) => {
+        if (err) { wrap.textContent = text; return; }
+        const p = font.getPath(text, 0, 0, fontSize);
+        const pathData = p.toPathData(2);
+        const bbox = p.getBoundingBox();
+        const w = (bbox.x2 - bbox.x1) || 400;
+        const h = (bbox.y2 - bbox.y1) || 50;
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'subtitle-svg');
+        svg.setAttribute('viewBox', `${bbox.x1 - 10} ${bbox.y1 - 5} ${w + 30} ${h + 15}`);
+        svg.style.width = Math.min(w * 1.5, 600) + 'px';
+        svg.style.letterSpacing = (letterSpacing || 12) + 'px';
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', pathData);
+        path.setAttribute('class', 'drawable-path');
+        svg.appendChild(path);
+        wrap.appendChild(svg);
+
+        const runDrawAnim = () => {
+          const drawables = animeSvg.createDrawable(path);
+          animate(drawables, {
+            draw: ['0 0', '0 1'],
+            ease: 'inOutQuad',
+            duration: 2800
+          });
+        };
+        runDrawAnim();
+        setInterval(runDrawAnim, 15000);
+      });
+    }
+    initDrawableSubtitle('subtitleWrap', 'damagexkitty', 42, 12);
+  </script>
+  <script>
+    const { animate: anim } = anime;
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 25; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDuration = (10 + Math.random() * 10) + 's';
+      p.style.animationDelay = Math.random() * 5 + 's';
+      container.appendChild(p);
+    }
+
+    const titleText = 'STARTING SOON';
+    const titleEl = document.getElementById('mainTitle');
+    titleText.split('').forEach(char => {
+      const span = document.createElement('span');
+      span.className = 'letter';
+      span.textContent = char === ' ' ? '\u00A0' : char;
+      titleEl.appendChild(span);
+    });
+
+    const blobPaths = [
+      'M0,100 Q100,50 200,100 T400,100 L400,200 L0,200 Z',
+      'M0,100 Q100,20 200,100 T400,100 L400,200 L0,200 Z',
+      'M0,100 Q100,80 200,100 T400,100 L400,200 L0,200 Z'
+    ];
+
+    function runLetterAnim() {
+      anim('.main-title .letter', {
+        translateY: [60, 0],
+        opacity: [0, 1],
+        scale: [0.5, 1],
+        duration: 900,
+        delay: anime.stagger(40),
+        easing: 'easeOutElastic(1, .6)'
+      });
+    }
+
+    function runLoaderAnim() {
+      anim('.loader-dot', {
+        scale: [1, 1.5, 1],
+        duration: 800,
+        delay: anime.stagger(100, {start: 0}),
+        easing: 'easeInOutQuad',
+        loop: true,
+        direction: 'alternate'
+      });
+    }
+
+    function runOrbAnim() {
+      anim('#orb1', {
+        translateX: anime.stagger([0, 40, -20, 0], {from: 'center'}),
+        translateY: anime.stagger([0, -50, 30, 0], {from: 'center'}),
+        scale: [1, 1.15, 0.95, 1],
+        duration: 12000,
+        easing: 'easeInOutSine',
+        loop: true
+      });
+      anim('#orb2', {
+        translateX: anime.stagger([0, -30, 25, 0], {from: 'center'}),
+        translateY: anime.stagger([0, 40, -35, 0], {from: 'center'}),
+        scale: [1, 1.1, 0.98, 1],
+        duration: 10000,
+        delay: 500,
+        easing: 'easeInOutSine',
+        loop: true
+      });
+      anim('#orb3', {
+        translateX: anime.stagger([0, 25, -30, 0], {from: 'center'}),
+        translateY: anime.stagger([0, -30, 25, 0], {from: 'center'}),
+        scale: [1, 1.05, 1.02, 1],
+        duration: 14000,
+        delay: 1000,
+        easing: 'easeInOutSine',
+        loop: true
+      });
+    }
+
+    function runBlobMorph() {
+      const path = document.getElementById('blobPath');
+      let i = 0;
+      setInterval(() => {
+        i = (i + 1) % blobPaths.length;
+        anim(path, {
+          d: blobPaths[i],
+          duration: 3000,
+          easing: 'easeInOutSine'
+        });
+      }, 3500);
+    }
+
+    runLetterAnim();
+    runLoaderAnim();
+    runOrbAnim();
+    runBlobMorph();
+
+    setInterval(() => {
+      anim('.main-title .letter', { opacity: 0, duration: 400 });
+      setTimeout(runLetterAnim, 450);
+    }, 12000);
+  </script>
+</body>
+</html>

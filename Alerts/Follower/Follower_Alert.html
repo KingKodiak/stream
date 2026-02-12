@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <style>
+    @font-face {
+      font-family: 'DIN 1451 Lt Pro';
+      src: url('../../Screens/Browser_Sources/DIN1451LtPro.woff2') format('woff2'),
+           url('../../Screens/Browser_Sources/DIN1451LtPro.woff') format('woff'),
+           url('../../Screens/Browser_Sources/DIN1451LtPro.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap');
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body, html {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: transparent;
+      font-family: 'Rajdhani', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    #alert-text-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    #stars-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    #alert-text {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Phase 1: New Follower */
+    #alert-title-initial {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      z-index: 9999;
+    }
+
+    .text1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0A0A0F;
+      background: linear-gradient(135deg, #FF69B4, #E91E8C);
+      padding: 4px 12px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px rgba(233, 30, 140, 0.5);
+      transform: rotate(-2deg);
+    }
+
+    .text2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #1A0A1F, #272149);
+      padding: 6px 16px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      border: 1px solid rgba(107, 45, 140, 0.6);
+      box-shadow: 0 0 30px rgba(107, 45, 140, 0.3);
+      transform: rotate(1deg);
+    }
+
+    .star1, .star2 {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: rgba(255, 105, 180, 0.9);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      box-shadow: 0 0 15px rgba(233, 30, 140, 0.8);
+    }
+    .star1 { top: -6px; left: -14px; }
+    .star2 { top: -6px; right: -14px; transform: rotate(90deg); }
+
+    /* Phase 2: Thanks + Username */
+    #alert-title-end {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      z-index: 9999;
+      opacity: 0;
+    }
+
+    .alert-title-message {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0A0A0F;
+      background: linear-gradient(135deg, #FF69B4, #E91E8C);
+      padding: 4px 12px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      box-shadow: 0 0 20px rgba(233, 30, 140, 0.5);
+      transform: rotate(-2deg);
+    }
+
+    .star3 {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      bottom: 2px;
+      right: -18px;
+      background: rgba(255, 105, 180, 0.9);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      box-shadow: 0 0 12px rgba(233, 30, 140, 0.8);
+    }
+
+    .alert-message {
+      font-family: 'DIN 1451 Lt Pro', 'Rajdhani', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #FF69B4;
+      background: transparent;
+      text-transform: uppercase;
+      text-shadow: 
+        0 0 8px rgba(233, 30, 140, 0.9),
+        0 0 16px rgba(233, 30, 140, 0.6);
+      letter-spacing: 2px;
+    }
+
+    .star-float {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: rgba(255, 105, 180, 0.9);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      box-shadow: 0 0 10px rgba(233, 30, 140, 0.8);
+      opacity: 0;
+    }
+    .star-float:nth-child(odd) { background: rgba(233, 30, 140, 0.9); }
+    .star-float:nth-child(3n) { background: rgba(255, 255, 255, 0.9); width: 8px; height: 8px; }
+
+      </style>
+</head>
+<body>
+  <div id="alert-text-wrap">
+    <div id="stars-wrap"></div>
+    <div id="alert-text">
+      <div id="alert-title-initial">
+        <span class="text1">New</span>
+        <span class="text2">Follower</span>
+        <span class="star1"></span>
+        <span class="star2"></span>
+      </div>
+      <div id="alert-title-end">
+        <div class="alert-message" id="username"></div>
+        <div class="alert-title-message">Thank you!</div>
+        <span class="star3"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@hiseb/confetti@2.1.0/dist/confetti.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <script>
+    const search = window.location.search || (window.location.href.split('?')[1] || '');
+    const params = new URLSearchParams(search);
+    const username = (params.get('name') || params.get('username') || params.get('user') || params.get('displayName') || params.get('from') || 'Someone').trim() || 'Someone';
+
+    document.getElementById('username').textContent = username;
+
+    const starsWrap = document.getElementById('stars-wrap');
+    const starPositions = [
+      { x: '46%', y: '46%' }, { x: '54%', y: '46%' }, { x: '44%', y: '50%' }, { x: '56%', y: '50%' },
+      { x: '43%', y: '54%' }, { x: '57%', y: '54%' }, { x: '46%', y: '54%' }, { x: '54%', y: '54%' },
+      { x: '48%', y: '44%' }, { x: '52%', y: '44%' }, { x: '42%', y: '52%' }, { x: '58%', y: '52%' },
+      { x: '45%', y: '56%' }, { x: '55%', y: '56%' }, { x: '47%', y: '48%' }, { x: '53%', y: '48%' },
+      { x: '44%', y: '48%' }, { x: '56%', y: '48%' }, { x: '48%', y: '52%' }, { x: '52%', y: '52%' }
+    ];
+    starPositions.forEach((pos, i) => {
+      const s = document.createElement('div');
+      s.className = 'star-float';
+      s.style.left = pos.x;
+      s.style.top = pos.y;
+      s.style.marginLeft = '-5px';
+      s.style.marginTop = '-5px';
+      starsWrap.appendChild(s);
+    });
+
+    function fireConfetti() {
+      if (typeof confetti === 'function') {
+        const w = window.innerWidth || 1920;
+        const h = window.innerHeight || 1080;
+        const positions = [
+          { x: w * 0.5, y: h * 0.6 },
+          { x: w * 0.25, y: h * 0.4 },
+          { x: w * 0.75, y: h * 0.3 }
+        ];
+        positions.forEach((pos, i) => {
+          setTimeout(() => confetti({
+            position: pos,
+            count: 80,
+            size: 1,
+            velocity: 200,
+            fade: false
+          }), i * 250);
+        });
+      }
+    }
+
+    setTimeout(fireConfetti, 800);
+
+    anime.timeline()
+      .add({
+        targets: '.text1',
+        scale: [0, 1],
+        duration: 280,
+        rotateZ: -2,
+        easing: 'easeOutElastic(1, .6)'
+      })
+      .add({
+        targets: '.text2',
+        scale: [0, 1],
+        duration: 320,
+        rotateZ: 1,
+        offset: '-=180',
+        easing: 'easeOutElastic(1, .5)'
+      })
+      .add({
+        targets: '.star1',
+        scale: [0, 1.2, 1],
+        duration: 300,
+        offset: '-=220',
+        easing: 'easeOutExpo'
+      })
+      .add({
+        targets: '.star2',
+        scale: [0, 1],
+        rotateZ: [90, 0],
+        duration: 300,
+        offset: '-=250',
+        easing: 'easeOutExpo'
+      });
+
+    anime({
+      targets: '#alert-title-end',
+      opacity: [0, 1],
+      duration: 150,
+      delay: 650,
+      easing: 'easeOutQuad'
+    });
+
+    anime.timeline({ delay: 650 })
+      .add({
+        targets: '.alert-message',
+        scale: [0, 1],
+        duration: 320,
+        easing: 'easeOutElastic(1, .5)'
+      })
+      .add({
+        targets: '.alert-title-message',
+        scale: [0, 1],
+        duration: 280,
+        rotateZ: -2,
+        offset: '-=180',
+        easing: 'easeOutElastic(1, .6)',
+      })
+      .add({
+        targets: '.star3',
+        scale: [0, 1],
+        duration: 250,
+        offset: '-=220',
+        easing: 'easeOutExpo'
+      });
+
+    anime({
+      targets: '.star-float',
+      opacity: [0, 1],
+      scale: [0, 1],
+      duration: 350,
+      delay: anime.stagger(20),
+      easing: 'easeOutExpo'
+    });
+
+    setTimeout(() => {
+      anime({
+        targets: ['#alert-text-wrap', '.star-float'],
+        opacity: 0,
+        duration: 600,
+        easing: 'easeOutCubic',
+        complete: () => { document.body.style.display = 'none'; }
+      });
+    }, 2500);
+  </script>
+</body>
+</html>
